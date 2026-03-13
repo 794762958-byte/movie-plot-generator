@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>云的故事 - 把你的想法变成电影</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- 欢迎页 -->
+    <div id="welcome-page" class="page active">
+        <div class="welcome-bg"></div>
+        <div class="brand-badge">DOLLY</div>
+        <div class="welcome-content">
+            <h1 class="title">
+                <span class="decor-left">~</span>
+                <span class="cloud">☁️</span>
+                <span class="text-part">的故事</span>
+                <span class="decor-right">~</span>
+            </h1>
+            <p class="subtitle">把你的想法<br>变成电影剧本</p>
+            <button class="btn-primary" onclick="startJourney()">开始创作</button>
+            <p class="stats">已有 <span id="story-count">12,847</span> 个故事诞生</p>
+            <p class="brand-signature">by DOLLY</p>
+        </div>
+    </div>
+
+    <!-- 八问流程 -->
+    <div id="question-page" class="page">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="question-container">
+            <span class="question-num" id="question-num">问题 1/8</span>
+            <h2 class="question-title" id="question-title">今天的灵感火花</h2>
+            <p class="question-subtitle" id="question-subtitle">用一个画面、一种心情、或一个场景描述</p>
+            
+            <div class="input-area" id="input-area">
+                <!-- 动态插入输入控件 -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn-nav" id="btn-prev" onclick="prevQuestion()">← 上一题</button>
+                <button class="btn-nav btn-next" id="btn-next" onclick="nextQuestion()">下一题 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 风格选择 -->
+    <div id="style-page" class="page">
+        <div class="style-container">
+            <h2 class="page-title">你的电影DNA</h2>
+            <p class="page-subtitle">选择你喜欢的风格（可多选）</p>
+            
+            <div class="custom-style-input">
+                <input type="text" id="custom-director" placeholder="输入你喜欢的导演或电影...（如：毕赣、贾樟柯、星际穿越）" />
+                <button onclick="addCustomDirector()">添加</button>
+            </div>
+            
+            <div class="style-section">
+                <h3>🎬 文艺片</h3>
+                <div class="tag-cloud" id="art-tags">
+                    <span class="tag" data-director="wong">王家卫</span>
+                    <span class="tag" data-director="lee">李沧东</span>
+                    <span class="tag" data-director="hou">侯孝贤</span>
+                    <span class="tag" data-director="yang">杨德昌</span>
+                    <span class="tag" data-director="koreeda">是枝裕和</span>
+                    <span class="tag" data-director="tarkovsky">塔可夫斯基</span>
+                    <span class="tag" data-director="wong2">毕赣</span>
+                    <span class="tag" data-director="jia">贾樟柯</span>
+                    <span class="tag" data-director="zhang">张律</span>
+                    <span class="tag" data-director="hong">洪常秀</span>
+                </div>
+            </div>
+            
+            <div class="style-section">
+                <h3>🍿 商业片</h3>
+                <div class="tag-cloud" id="commercial-tags">
+                    <span class="tag" data-director="nolan">诺兰</span>
+                    <span class="tag" data-director="bong">奉俊昊</span>
+                    <span class="tag" data-director="spielberg">斯皮尔伯格</span>
+                    <span class="tag" data-director="coen">科恩兄弟</span>
+                    <span class="tag" data-director="fincher">大卫·芬奇</span>
+                    <span class="tag" data-director="villeneuve">维伦纽瓦</span>
+                    <span class="tag" data-director="zack">扎克·施奈德</span>
+                    <span class="tag" data-director="wes">韦斯·安德森</span>
+                    <span class="tag" data-director="guillermo">吉尔莫·德尔·托罗</span>
+                </div>
+            </div>
+            
+            <div class="style-section">
+                <h3>📺 类型片</h3>
+                <div class="tag-cloud" id="genre-tags">
+                    <span class="tag" data-director="romance">爱情片</span>
+                    <span class="tag" data-director="noir">黑色电影</span>
+                    <span class="tag" data-director="scifi">科幻</span>
+                    <span class="tag" data-director="thriller">悬疑</span>
+                    <span class="tag" data-director="indie">独立电影</span>
+                    <span class="tag" data-director="doc">纪录风格</span>
+                </div>
+            </div>
+            
+            <div class="selected-styles" id="selected-styles">
+                <p>已选择：<span id="selected-names">无</span></p>
+            </div>
+            
+            <button class="btn-primary" onclick="confirmStyle()">确认选择</button>
+            <button class="btn-text" onclick="autoRecommend()">🎲 智能推荐</button>
+        </div>
+    </div>
+
+    <!-- 确认页 -->
+    <div id="confirm-page" class="page">
+        <div class="confirm-container">
+            <h2 class="page-title">确认你的故事核心</h2>
+            
+            <div class="confirm-card">
+                <h3>一句话故事</h3>
+                <p id="confirm-logline">一位摄影师在草原遇见...</p>
+            </div>
+            
+            <div class="confirm-card">
+                <h3>心理状态</h3>
+                <ul id="confirm-psychology">
+                    <li>• 观看代替生活</li>
+                    <li>• 记忆的可编辑性</li>
+                </ul>
+            </div>
+            
+            <div class="confirm-card">
+                <h3>推荐结构</h3>
+                <p id="confirm-structure">三层心理空间 · 90分钟</p>
+            </div>
+            
+            <button class="btn-primary btn-generate" onclick="generateStory()">
+                <span class="btn-text">生成剧本大纲</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 生成中 -->
+    <div id="loading-page" class="page">
+        <div class="loading-container">
+            <div class="film-reel"></div>
+            <p class="loading-text">正在编织你的故事...</p>
+            <p class="loading-subtext">这可能需要 15-30 秒</p>
+        </div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result-page" class="page">
+        <div class="brand-watermark">DOLLY</div>
+        <div class="result-container">
+            <div class="result-brand">DOLLY</div>
+            <h1 id="result-title">《云的理论》</h1>
+            
+            <!-- 主题标签 -->
+            <div class="tags-bar" id="result-tags"></div>
+            
+            <!-- 一句话故事 -->
+            <div class="result-section highlight">
+                <h3>一句话故事</h3>
+                <p id="result-logline" class="logline-text"></p>
+            </div>
+            
+            <!-- 故事梗概 -->
+            <div class="result-section">
+                <h3>故事梗概</h3>
+                <div id="result-synopsis" class="synopsis-text"></div>
+            </div>
+            
+            <!-- 人物小传 -->
+            <div class="result-section">
+                <h3>人物小传</h3>
+                <div id="result-characters" class="characters-text"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="saveStory()">保存图片</button>
+                <button class="btn-secondary" onclick="exportStory()">导出文本</button>
+                <button class="btn-primary" onclick="newStory()">再写一个</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+</body>
+</html>
